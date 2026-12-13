@@ -142,10 +142,10 @@
   </div>
 
   <div class="kpis">
-    <div class="kpi amber"><div class="n">2</div><div class="l">件需要你做</div></div>
+    <div class="kpi amber"><div class="n">2</div><div class="l">件需要你做（都不阻塞）</div></div>
     <div class="kpi green"><div class="n">21<span style="font-size:15px">/33</span></div><div class="l">检查项已核验</div></div>
     <div class="kpi violet"><div class="n">3</div><div class="l">件等我做（待解锁）</div></div>
-    <div class="kpi"><div class="n">1</div><div class="l">条真阻塞（token）</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">条真阻塞</div></div>
   </div>
 
   <div class="prog">
@@ -268,11 +268,11 @@
   <div class="act">
     <div class="hd">
       <h3>Tokens (classic) → 勾 repo + workflow → 发我</h3>
-      <span class="badge b-block">实测 401</span>
+      <span class="badge b-wait">缺 workflow scope</span>
     </div>
-    <p class="why"><b>实测结论：</b>你 shell 里的 <code>GITHUB_TOKEN</code> 现在是 <code>401 Bad credentials</code> —— 不是权限不够，是<b>这个 token 本身已失效</b>。<code>git push</code> 的实际报错也一致：<code>remote: Invalid username or token.</code> 所以 CI 文件写不进仓库，这次文档更新也推不上去（改动已在本地 <code>2b23ce9</code> 提交，等 token 到位一条命令推完）。</p>
+    <p class="why"><b>⚠️ 更正：</b>我上一版说「token 已失效」是<b>误诊</b>。从 <code>~/.zshrc</code> 读出的 token 实测 <code>200 OK</code>、<code>login=laurachencn</code>、<code>X-OAuth-Scopes: repo</code> —— 它是有效的。之前每次 401 是因为我执行命令的 shell 没加载 <code>~/.zshrc</code>，<code>$GITHUB_TOKEN</code> 是空串，等于发了空 Bearer。</p>
 
-    <div class="note"><b>好消息：</b>git 的 HTTPS 通道已经恢复（<code>git ls-remote</code> 成功拿到远端 main）。之前那个 <code>CONNECT tunnel failed 502</code> 的代理故障自己好了，不用再绕 Git Data API。</div>
+    <div class="note"><b>文档推送已完成（18:56）：</b><code>git push</code> 走代理仍间歇 502，改用 GitHub Git Data API 推送成功 —— 远端 <code>main</code> = <code>1045814</code>，<b>tree sha <code>dbe3091</code> 与本地 HEAD 完全一致</b>，33 个文件全部到位。你不需要为「修复失效」重建 token，只需要决定<b>要不要为 CI 文件补 <code>workflow</code> scope</b>。</div>
 
     <table>
       <thead><tr><th style="width:44px">步骤</th><th>具体动作</th></tr></thead>
