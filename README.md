@@ -36,7 +36,10 @@ npm install
 
 ![个人OS 交互演示](./docs/assets/demo-hero.png)
 
-点击 **[demo/index.html](./demo/index.html)** 在浏览器打开一个**单文件、零依赖**的交互演示：1:1 复刻小程序界面，可直接点六维打卡、记金句、看统计实时重算。
+- **在线试用**：<https://laurachencn.github.io/personal-os/demo/index.html>（GitHub Pages 托管，打开即可点）
+- **本地查看**：点 **[demo/index.html](./demo/index.html)**，单文件、零依赖
+
+这是一个 **1:1 复刻小程序界面**的交互演示，可直接点六维打卡、记金句、看统计实时重算。
 
 - **非真机**：演示页用浏览器 `localStorage` 模拟存储，真机为 `wx.setStorageSync`；差异清单与源码映射见页面内说明
 - **可直接嵌入**：静态 HTML，零 CDN、离线可开、A4 可打印，适合 GitHub Pages 托管
