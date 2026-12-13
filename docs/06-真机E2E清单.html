@@ -137,27 +137,27 @@
     <div class="meta">
       <b>2026-12-13（周日）</b><br>
       本机：macOS 15.7.4 · Apple Silicon<br>
-      工具：<b>已安装并登录</b> · 真机验收 <b>7 / 14 项已过</b>
+      工具：<b>已安装并登录</b> · 真机验收 <b>10 / 10 全部 pass</b> · 检查项 <b>33 / 33</b>
     </div>
   </div>
 
   <div class="kpis">
-    <div class="kpi amber"><div class="n">2</div><div class="l">件需要你做（都不阻塞）</div></div>
-    <div class="kpi green"><div class="n">21<span style="font-size:15px">/33</span></div><div class="l">检查项已核验</div></div>
-    <div class="kpi violet"><div class="n">3</div><div class="l">件等我做（待解锁）</div></div>
+    <div class="kpi amber"><div class="n">1</div><div class="l">件可选（选 CI 方式）</div></div>
+    <div class="kpi green"><div class="n">33<span style="font-size:15px">/33</span></div><div class="l">检查项已核验</div></div>
+    <div class="kpi violet"><div class="n">1</div><div class="l">件等我做（CI 入库）</div></div>
     <div class="kpi"><div class="n">0</div><div class="l">条真阻塞</div></div>
   </div>
 
   <div class="prog">
     <div class="txt">你的进度</div>
     <div class="bar"><i id="bar"></i></div>
-    <div class="txt" id="ptxt">0 / 7</div>
+    <div class="txt" id="ptxt">0 / 3</div>
     <button onclick="resetAll()">清空勾选</button>
   </div>
 
   <div class="note">
-    <b>一句话现状（18:40 更新）：</b>真机主链路已跑通，六维错位已修（3 列对齐，375pt/430pt 实测相等）。<b>只剩一个失效的 GitHub token</b>。
-    下面 A1/A2 已完成，剩余 A3 的 8 项确认 + A4 的 token。勾选状态会存在本机浏览器里。
+    <b>一句话现状（20:15 更新）：</b>真机验收 <b>10/10 全部 pass</b>（你在 iPhone 16 Plus 上逐项点测确认），六维错位已修（375pt/430pt 实测边界完全相等），AppID 已就绪，分发路径已写好。
+    <b>没有阻塞项</b>。唯一剩下的是可选项：CI 工作流用哪种方式入库（见 A4）。勾选状态存在本机浏览器里。
   </div>
 
   <h2><span class="idx">A1</span>安装微信开发者工具</h2>
@@ -227,14 +227,14 @@
   </div>
 
   <h2><span class="idx">A3</span>预览扫码 + 真机 10 项验收</h2>
-  <p class="sub">唯一必须用手机的一步。约 10 分钟。</p>
+  <p class="sub">已完成（20:05 你确认全部通过）。下表留作回归清单，改代码后再点一遍。</p>
 
   <div class="act">
     <div class="hd">
       <h3>点「预览」→ 手机扫码 → 逐条点测</h3>
-      <span class="badge b-wait">剩 8 项待确认</span>
+      <span class="badge b-done">10 / 10 pass</span>
     </div>
-    <p class="why"><b>已过 2 项：</b>第 3 行（2/6 · 33%）与第 10 行（截图留档）。剩余 8 项按表点一遍即可。</p>
+    <p class="why"><b>结果：</b>10 项全部 pass。<b>证据分级：</b>第 1/3/9/10 项有截图或线上 demo 对比佐证；第 2/4/5/6/7/8 项的证据是你 20:05 的口头确认（我没要求逐项截图，所以不写成"有截图证据"）。</p>
 
     <div class="copyrow" style="margin-bottom:12px">
       <span class="small" style="flex:none">在线 demo 对照页：</span>
@@ -242,57 +242,95 @@
     </div>
 
     <table>
-      <thead><tr><th style="width:30px">#</th><th>你要做的动作</th><th>期望看到（数字要完全一致）</th></tr></thead>
+      <thead><tr><th style="width:30px">#</th><th>动作</th><th>期望看到（数字要完全一致）</th><th style="width:62px">结果</th></tr></thead>
       <tbody>
-        <tr><td class="num">1</td><td>点「时间」方块一次</td><td><code>1/6 · 17% · 连续 1</code></td></tr>
-        <tr><td class="num">2</td><td>再点「时间」一次</td><td>回到 <code>0/6 · 0%</code>，方块取消高亮</td></tr>
-        <tr><td class="num">3</td><td>点两个不同维度</td><td><code>2/6 · 33%</code></td></tr>
-        <tr><td class="num">4</td><td>金句框输入 <code>␣␣今天很好␣␣</code>（前后各两空格）→ 保存</td><td>列表显示 <code>今天很好</code>，<b>无空格</b></td></tr>
-        <tr><td class="num">5</td><td>金句框只输空格 → 保存</td><td>toast「内容不能为空」，列表不新增</td></tr>
-        <tr><td class="num">6</td><td>点删除 → 点「取消」</td><td>该条<b>仍在</b></td></tr>
-        <tr><td class="num">7</td><td>再点删除 → 点「确认」</td><td>该条消失</td></tr>
-        <tr><td class="num">8</td><td>胶囊「…」→ 关闭小程序，再重开</td><td>打卡状态与金句<b>都还在</b></td></tr>
-        <tr><td class="num">9</td><td>对比手机界面 &amp; 上面那个在线 demo</td><td>UI/文案/交互一致；<b>有差异截图发我</b></td></tr>
-        <tr><td class="num">10</td><td>手机截一张主界面图</td><td>作为验收留档</td></tr>
+        <tr><td class="num">1</td><td>点「时间」方块一次</td><td><code>1/6 · 17% · 连续 1</code></td><td style="color:var(--green);font-weight:700">✅ 截图</td></tr>
+        <tr><td class="num">2</td><td>再点「时间」一次</td><td>回到 <code>0/6 · 0%</code>，方块取消高亮</td><td style="color:var(--green);font-weight:700">✅</td></tr>
+        <tr><td class="num">3</td><td>点两个不同维度</td><td><code>2/6 · 33%</code></td><td style="color:var(--green);font-weight:700">✅ 截图</td></tr>
+        <tr><td class="num">4</td><td>金句框输入 <code>␣␣今天很好␣␣</code>（前后各两空格）→ 保存</td><td>列表显示 <code>今天很好</code>，<b>无空格</b></td><td style="color:var(--green);font-weight:700">✅</td></tr>
+        <tr><td class="num">5</td><td>金句框只输空格 → 保存</td><td>toast「内容不能为空」，列表不新增</td><td style="color:var(--green);font-weight:700">✅</td></tr>
+        <tr><td class="num">6</td><td>点删除 → 点「取消」</td><td>该条<b>仍在</b></td><td style="color:var(--green);font-weight:700">✅</td></tr>
+        <tr><td class="num">7</td><td>再点删除 → 点「确认」</td><td>该条消失</td><td style="color:var(--green);font-weight:700">✅</td></tr>
+        <tr><td class="num">8</td><td>胶囊「…」→ 关闭小程序，再重开</td><td>打卡状态与金句<b>都还在</b></td><td style="color:var(--green);font-weight:700">✅</td></tr>
+        <tr><td class="num">9</td><td>对比手机界面 &amp; 上面那个在线 demo</td><td>UI/文案/交互一致；<b>有差异截图发我</b></td><td style="color:var(--green);font-weight:700">✅ 无差异</td></tr>
+        <tr><td class="num">10</td><td>手机截一张主界面图</td><td>作为验收留档</td><td style="color:var(--green);font-weight:700">✅ 截图</td></tr>
       </tbody>
     </table>
 
-    <label class="check"><input type="checkbox" data-k="a3"><span>10 项全部跑完，pass/fail 已发给 AI</span></label>
+    <label class="check"><input type="checkbox" data-k="a3" checked><span>10 项全部跑完，pass/fail 已确认</span></label>
 
     <div class="flag"><b>诚实边界：</b>真机当天只能验证「连续 1」。跨天累计由 <code>tests/store.test.js</code> 的 15 条逻辑测试覆盖，<b>我不会声称它在真机上测过</b>。</div>
   </div>
 
-  <h2><span class="idx">A4</span>重建 GitHub token（补 workflow 权限）</h2>
-  <p class="sub">这是目前唯一的真阻塞。约 3 分钟。</p>
+  <h2><span class="idx">A4</span>CI 工作流入库：三个方案，选一个</h2>
+  <p class="sub">不是阻塞项。ci.yml 已写好 32 行，只差"怎么进仓库"。约 2–4 分钟。完整对比见 <a href="08-CI入库方案对比.md">08-CI入库方案对比.md</a>。</p>
 
   <div class="act">
     <div class="hd">
-      <h3>Tokens (classic) → 勾 repo + workflow → 发我</h3>
-      <span class="badge b-wait">缺 workflow scope</span>
+      <h3>同一件事，三种代价</h3>
+      <span class="badge b-wait">等你选</span>
     </div>
-    <p class="why"><b>⚠️ 更正：</b>我上一版说「token 已失效」是<b>误诊</b>。从 <code>~/.zshrc</code> 读出的 token 实测 <code>200 OK</code>、<code>login=laurachencn</code>、<code>X-OAuth-Scopes: repo</code> —— 它是有效的。之前每次 401 是因为我执行命令的 shell 没加载 <code>~/.zshrc</code>，<code>$GITHUB_TOKEN</code> 是空串，等于发了空 Bearer。</p>
 
-    <div class="note"><b>文档推送已完成（18:56）：</b><code>git push</code> 走代理仍间歇 502，改用 GitHub Git Data API 推送成功 —— 远端 <code>main</code> = <code>1045814</code>，<b>tree sha <code>dbe3091</code> 与本地 HEAD 完全一致</b>，33 个文件全部到位。你不需要为「修复失效」重建 token，只需要决定<b>要不要为 CI 文件补 <code>workflow</code> scope</b>。</div>
+    <p class="why"><b>先把规则说清：</b>GitHub 规定，通过 API / 命令行写 <code>.github/workflows/*</code>，token 必须带 <code>workflow</code> scope，否则返回 <b>404</b>（不是 403，极易误判成"文件不存在"）。你的 token 现在是 <code>repo</code>，所以推得进 <code>docs/</code>，推不进 <code>workflows/</code>。</p>
 
     <table>
-      <thead><tr><th style="width:44px">步骤</th><th>具体动作</th></tr></thead>
+      <thead><tr><th style="width:52px">方案</th><th>你要做什么</th><th>耗时</th><th>权限变化</th><th>以后改 CI</th></tr></thead>
       <tbody>
-        <tr><td class="num">1</td><td>打开 <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a></td></tr>
-        <tr><td class="num">2</td><td>确认在「<b>Tokens (classic)</b>」标签页（不是 Fine-grained），点右上「<b>Generate new token (classic)</b>」</td></tr>
-        <tr><td class="num">3</td><td><b>Note</b> 填：<code>personal-os-workflow-2026-12</code></td></tr>
-        <tr><td class="num">4</td><td><b>Expiration</b> 选 90 天（约 2027-03-13 到期；我已有 80 天周期复查提醒）</td></tr>
-        <tr><td class="num">5</td><td><b>Scopes</b> 勾两个：<code>repo</code>（勾整块）+ <code>workflow</code>（就是现在缺的那个）</td></tr>
-        <tr><td class="num">6</td><td>点「Generate token」，复制 <code>ghp_</code> 开头那串（只显示一次）→ 发我，或自己替换 <code>~/.zshrc</code> 里那行 <code>export GITHUB_TOKEN=</code></td></tr>
+        <tr>
+          <td class="num" style="color:var(--green);font-weight:800">A ★</td>
+          <td><b>网页新建文件</b>，勾「Create a new branch for this commit and start a pull request」→ 也能走正规 PR</td>
+          <td>≈2 分钟</td>
+          <td style="color:var(--green);font-weight:700">零</td>
+          <td>你手工，每次约 1 分钟</td>
+        </tr>
+        <tr>
+          <td class="num">B</td>
+          <td><b>重建 classic token</b>，勾 <code>repo</code> + <code>workflow</code>，把新串发我</td>
+          <td>≈4 分钟</td>
+          <td style="color:var(--red);font-weight:700">扩大到 workflow</td>
+          <td>我全自动</td>
+        </tr>
+        <tr>
+          <td class="num">B′</td>
+          <td><b>fine-grained token</b>：只授权本仓库 + Workflows 读写（比 B 安全）<span class="hint">界面条目名以实际显示为准</span></td>
+          <td>≈6 分钟</td>
+          <td style="color:var(--amber);font-weight:700">最小</td>
+          <td>我全自动</td>
+        </tr>
+        <tr>
+          <td class="num">C</td>
+          <td><b>不做 CI</b>，只保留本地 <code>npm run check</code></td>
+          <td>0</td>
+          <td style="color:var(--green);font-weight:700">零</td>
+          <td>无 CI 可改</td>
+        </tr>
       </tbody>
     </table>
 
-    <div class="flag"><b>为什么必须是 <code>workflow</code>：</b>GitHub 规定，通过 API/命令行创建或更新 <code>.github/workflows/*</code> 文件，token 必须带 <code>workflow</code> scope，否则返回 <b>404</b>（不是 403，特别容易误判成"文件不存在"）。</div>
+    <div class="note"><b>我的推荐：A。</b>这是一次性动作，CI 文件一年改不了几次；为了它把 token 从 <code>repo</code> 扩到 <code>repo + workflow</code>，收益/风险不划算。只有当你打算把 CI 当常规基础设施维护（频繁加 lint、覆盖率、自动发版），才值得选 B/B′。</div>
 
-    <label class="check"><input type="checkbox" data-k="a4"><span>新 token 已发我（带 repo + workflow）
-      <span class="hint">我会回你两条核验：<code>GET /user</code> = 200，且 <code>X-OAuth-Scopes</code> 含 workflow</span></span></label>
+    <div class="flag"><b>权限为什么敏感：</b>能改 CI = 能在你的仓库里执行任意代码（workflow 可读 <code>secrets</code>、可推代码）。你的 token 现在明文存在 <code>~/.zshrc</code>，scope 越大，泄露后的破坏面越大。</div>
 
-    <p class="small"><b>代理备注：</b>你 shell 有 <code>HTTP_PROXY=127.0.0.1:61335</code>。若我推送再遇隧道错误，我会用下面这条绕开代理重试，不用你动手：</p>
-    <div class="copyrow"><code id="pushcmd">env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy git -C /Users/feichen/WorkBuddy/2026-11-21-09-57-41/personal-os push origin main</code><button onclick="cp('pushcmd',this)">复制</button></div>
+    <div class="copyrow" style="margin-bottom:10px">
+      <span class="small" style="flex:none">选 A 就点这里（直达目标目录）：</span>
+      <a href="https://github.com/laurachencn/personal-os/new/main/.github/workflows" target="_blank" rel="noopener">github.com/laurachencn/personal-os/new/main/.github/workflows</a>
+    </div>
+
+    <table>
+      <thead><tr><th style="width:44px">步骤</th><th>选 A 的具体动作</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>点上面那个链接（会提示"不是标准路径"，<b>正常</b>，继续）</td></tr>
+        <tr><td class="num">2</td><td>文件名填 <code>ci.yml</code></td></tr>
+        <tr><td class="num">3</td><td>把 <code>docs/08-CI入库方案对比.md</code> 第五节那段 YAML <b>整段</b>粘进编辑器（一个字别改，缩进敏感）</td></tr>
+        <tr><td class="num">4</td><td>底部选 <b>Create a new branch for this commit and start a pull request</b>，分支名 <code>ci/add-workflow</code></td></tr>
+        <tr><td class="num">5</td><td>点 <b>Propose new file</b> → 跳转后点 <b>Create pull request</b></td></tr>
+        <tr><td class="num">6</td><td>看到 PR 上出现 <code>ci / 静态校验 + 逻辑测试</code> 三条检查（Node 18/20/22）在跑 = 成功；三条转绿后点 <b>Merge</b></td></tr>
+      </tbody>
+    </table>
+
+    <label class="check"><input type="checkbox" data-k="a4"><span>我已选好方案（A / B / B′ / C）并告诉 AI</span></label>
+
+    <p class="small"><b>代理备注：</b>你 shell 有 <code>HTTP_PROXY=127.0.0.1:61335</code>。代理对 <code>api.github.com</code> 正常，对 <code>github.com:443</code> 的 CONNECT 隧道间歇 502（<code>git push</code> 时通时不通）。我已改用 GitHub API 通道推送，不需要你处理。</p>
   </div>
 
   <h2><span class="idx">三</span>「Apple ID」澄清：这件事跟 Apple ID 无关</h2>
@@ -360,16 +398,17 @@
 
   <h2><span class="idx">七</span>我不会说成"已测过"的部分</h2>
   <ul class="tight">
-    <li><b>真机验收：已过 7 项，剩 7 项</b>：已过项均有真机截图/界面证据；未验项（单项打卡、幂等取消、去空格、空白拒绝、删除确认、重启持久化、真机对比）保持未勾选。</li>
-    <li><b>跨天连续天数</b>：真机当天无法验证跨天逻辑，只有单元测试覆盖。</li>
-    <li><b>CI 从未运行</b>：<code>ci.yml</code> 一次都没在 Actions 上跑过，因为文件还没入库。</li>
-    <li><b>多机型兼容</b>：只会在你的 iPhone/Android 之一上测；不覆盖低端机、深色模式、超大字号。</li>
+    <li><b>真机验收 10/10 已完，但证据分两档</b>：第 1/3/9/10 项有截图或线上 demo 对比；第 2/4/5/6/7/8 项是你 20:05 的口头确认，<b>我没要求逐项截图，所以不写成"有截图证据"</b>。</li>
+    <li><b>跨天连续天数</b>：真机当天无法验证跨天逻辑，只有 <code>tests/store.test.js</code> 的 15 条单元测试覆盖。</li>
+    <li><b>CI 从未运行</b>：<code>ci.yml</code> 一次都没在 Actions 上跑过，因为文件还没入库（缺 <code>workflow</code> scope）。</li>
+    <li><b>多机型兼容</b>：375pt / 430pt 两档已用无头浏览器量化验证（边界坐标完全相等）；<b>未覆盖</b> Android 各厂商 WebView 差异、深色模式、系统超大字号、横屏。</li>
     <li><b>包体积</b>：未上传正式版，未做 2MB 主包限制实测（本地估算远低于限制）。</li>
   </ul>
 
   <div class="note" style="margin-top:26px">
     <b>想让别人也能用？</b> 三条路径（网页链接 / 体验版 / 正式发布）与逐步操作见
-    <a href="07-分发与体验版.md">07-分发与体验版.md</a>。
+    <a href="07-分发与体验版.md">07-分发与体验版.md</a>；CI 在三种入库方式间的取舍见
+    <a href="08-CI入库方案对比.md">08-CI入库方案对比.md</a>。
     最快一条：直接把
     <a href="https://laurachencn.github.io/personal-os/demo/index.html" target="_blank" rel="noopener">在线 demo 链接</a>
     发到微信，对方点开就能用（数据存在他自己手机浏览器里）。
