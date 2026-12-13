@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+
+# WorkBuddy 本地生成物（脚手架标记、应用卡、隐私配置）
+.workbuddy/
+*.genie
+*.privacy.json
+
+# 微信开发者工具本地状态
+project.private.config.json
+
+# 本机编辑器插件生成物（与项目无关，不进开源仓库）
+.github/
+
+# 日志与临时文件
+*.log
+.DS_Store
+*.tmp

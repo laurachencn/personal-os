@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人OS · 交互演示（非微信真机）</title>
+<style>
+:root {
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --ink: #1f2329;
+  --sub: #8a9099;
+  --line: #e5e8eb;
+  --blue: #1769e0;
+  --green: #2f9e5f;
+  --green-soft: #f0faf3;
+  --green-line: #b7e4c7;
+  --red: #c0392b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  line-height: 1.6;
+}
+.banner {
+  background: #fff4e5;
+  border-bottom: 1px solid #f0d7ac;
+  color: #8a5a00;
+  font-size: 13px;
+  padding: 10px 20px;
+  text-align: center;
+}
+.banner strong { font-weight: 600; }
+.layout {
+  display: flex;
+  gap: 32px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+  align-items: flex-start;
+}
+.intro { flex: 1; min-width: 0; }
+.intro h1 { font-size: 26px; margin: 0 0 8px; font-weight: 700; }
+.intro .lead { color: var(--sub); font-size: 14px; margin: 0 0 24px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+.card h2 { font-size: 15px; margin: 0 0 12px; font-weight: 600; }
+.card p { font-size: 13px; color: #3a3f47; margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 18px; font-size: 13px; color: #3a3f47; }
+.card li { margin-bottom: 5px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--sub); font-weight: 500; }
+code {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  background: #f0f3f7;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.phone-wrap { flex: 0 0 375px; text-align: center; }
+.phone-caption { font-size: 12px; color: var(--sub); margin-bottom: 10px; }
+.phone {
+  width: 375px;
+  min-height: 720px;
+  margin: 0 auto;
+  background: #f5f7fa;
+  border: 1px solid #dfe3e8;
+  border-radius: 28px;
+  box-shadow: 0 8px 28px rgba(31, 35, 41, 0.08);
+  overflow: hidden;
+  text-align: left;
+}
+.notch {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #8a9099;
+  font-size: 11px;
+  border-bottom: 1px solid #eef0f3;
+}
+.navbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #1f2329;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #eef0f3;
+}
+.page { box-sizing: border-box; padding: 20px 16px 36px; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: #1f2329; }
+.hero { display: flex; flex-direction: column; margin-bottom: 14px; }
+.date-label { color: #8a9099; font-size: 12px; letter-spacing: 0.5px; }
+.greeting { margin-top: 5px; color: #1f2329; font-size: 20px; font-weight: 700; line-height: 1.3; }
+.stats-card { display: flex; align-items: center; justify-content: space-around; padding: 16px 8px; border-radius: 12px; background: var(--blue); }
+.stat-item { display: flex; flex: 1; flex-direction: column; align-items: center; }
+.stat-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.28); }
+.stat-value { color: #fff; font-size: 22px; font-weight: 700; line-height: 1.1; }
+.stat-label { margin-top: 5px; color: rgba(255,255,255,0.82); font-size: 11px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 2px 9px; }
+.note-head { margin-top: 20px; }
+.section-title { color: #1f2329; font-size: 15px; font-weight: 600; }
+.section-hint { color: #9aa0a8; font-size: 11px; }
+.dim-grid { display: flex; flex-wrap: wrap; }
+.dim-item {
+  box-sizing: border-box; display: flex; width: calc(33.333% - 9px); min-height: 84px;
+  margin: 0 9px 9px 0; padding: 12px 10px; align-items: flex-start; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.dim-item:nth-child(3n) { margin-right: 0; }
+.dim-item:hover { border-color: #b9c6d6; }
+.dim-done { border-color: var(--green-line); background: var(--green-soft); }
+.dim-check {
+  display: flex; width: 20px; height: 20px; align-items: center; justify-content: center;
+  border: 1px solid #cbd0d6; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 700;
+}
+.dim-done .dim-check { border-color: var(--green); background: var(--green); }
+.dim-label { margin-top: 8px; font-size: 15px; font-weight: 600; }
+.dim-hint { margin-top: 3px; color: #9aa0a8; font-size: 11px; }
+.note-input-row { display: flex; align-items: center; }
+.note-input {
+  box-sizing: border-box; flex: 1; height: 42px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  font-size: 13px; font-family: inherit; outline: none;
+}
+.note-input:focus { border-color: #9dbdf0; }
+.note-add {
+  margin-left: 8px; height: 42px; padding: 0 14px; border: 0; border-radius: 8px;
+  background: var(--blue); color: #fff; font-size: 13px; font-family: inherit; cursor: pointer;
+}
+.note-add:hover { background: #0f5bc4; }
+.note-list { margin-top: 10px; }
+.note-item {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 12px; margin-bottom: 8px; border-radius: 8px; background: #fff;
+}
+.note-text { flex: 1; color: #3a3f47; font-size: 13px; line-height: 1.6; word-break: break-all; }
+.note-remove { margin-left: 10px; color: var(--red); font-size: 12px; cursor: pointer; white-space: nowrap; }
+.note-empty { padding: 24px 0; color: #b0b5bc; font-size: 13px; text-align: center; }
+.toolbar { margin-top: 14px; text-align: center; }
+.toolbar button {
+  border: 1px solid var(--line); background: #fff; color: var(--sub);
+  border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit;
+}
+.toolbar button:hover { border-color: #b9c6d6; color: var(--ink); }
+.toast {
+  position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%);
+  background: rgba(31,35,41,0.88); color: #fff; padding: 10px 18px; border-radius: 8px;
+  font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 10;
+}
+.toast.show { opacity: 1; }
+.diff-list { list-style: none; padding: 0; margin: 0; }
+.diff-list li { padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.diff-list li:last-child { border-bottom: 0; }
+.diff-list b { font-weight: 600; color: var(--ink); }
+.diff-list span { color: var(--sub); }
+@media (max-width: 900px) {
+  .layout { flex-direction: column; align-items: center; }
+  .intro { width: 100%; max-width: 640px; }
+}
+@media print {
+  body { background: #fff; }
+  .banner { background: #fff; border: 1px solid #999; color: #333; }
+  .layout { display: block; padding: 0; max-width: none; }
+  .intro { width: 100%; }
+  .card, .phone { break-inside: avoid; }
+  .phone { box-shadow: none; border: 1px solid #999; }
+  .toolbar, .toast { display: none !important; }
+  .note-add, .note-remove, .dim-item { cursor: default; }
+}
+</style>
+</head>
+<body>
+<div class="banner">
+  <strong>交互演示 · 非微信真机</strong> —— 本页用浏览器 <code>localStorage</code> 模拟存储，仅用于展示交互与数据口径；真机使用 <code>wx.setStorageSync</code>。
+</div>
+
+<div class="layout">
+  <div class="intro">
+    <h1>个人OS · 小程序交互演示</h1>
+    <p class="lead">六维每日记录 + 金句想法速记。右侧是小程序界面的 1:1 复刻，可直接点击体验。</p>
+
+    <div class="card">
+      <h2>怎么玩</h2>
+      <ul>
+        <li>点六维卡片 → 打卡/取消，顶部统计实时重算</li>
+        <li>输入一句话 → 点「记下」或回车，存入当天金句</li>
+        <li>点「删除」→ 二次确认后移除</li>
+        <li>刷新页面数据仍在（浏览器本地存储），下方「重置演示数据」可清空</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>数据口径（与源码一致）</h2>
+      <p><b>完成度</b> = 已完成维度数 / 6，四舍五入取整，例如 2/6 显示 33%。</p>
+      <p><b>连续天数</b> = 当天至少完成一维即达标；今天未打卡则从昨天起算，避免白天被误清零。</p>
+      <p><b>金句</b> = 自动去除首尾空格，最长 500 字，按创建时间倒序，按日期隔离。</p>
+    </div>
+
+    <div class="card">
+      <h2>技术栈映射：演示交互 ←→ 真实代码</h2>
+      <table>
+        <thead>
+          <tr><th>演示里的交互</th><th>源码位置</th><th>测试用例</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>点六维打卡</td><td><code>utils/daily-store.js</code> · toggleDimension</td><td>T01 T03 T04 T08</td></tr>
+          <tr><td>完成度数字</td><td><code>utils/daily-store.js</code> · getStats</td><td>T05</td></tr>
+          <tr><td>连续天数</td><td><code>utils/daily-store.js</code> · hasAny + 游标</td><td>T06 T07</td></tr>
+          <tr><td>金句新增/去空格</td><td><code>utils/note-store.js</code> · create</td><td>T09 T11</td></tr>
+          <tr><td>金句列表/删除</td><td><code>utils/note-store.js</code> · list / remove</td><td>T10 T12–T15</td></tr>
+          <tr><td>事件分发/刷新</td><td><code>pages/index/index.js</code></td><td>见 04 测试文档</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:10px">完整追溯见 <code>docs/05-追溯矩阵.md</code>。核心逻辑是纯确定性计算——按 C3 判断，本项目<strong>不需要 Agent</strong>，未引入 LLM。</p>
+    </div>
+
+    <div class="card">
+      <h2>演示 ≠ 真机（差异清单）</h2>
+      <ul class="diff-list">
+        <li><b>存储</b> <span>演示：localStorage ｜ 真机：wx.setStorageSync</span></li>
+        <li><b>删除确认</b> <span>演示：浏览器 confirm ｜ 真机：wx.showModal</span></li>
+        <li><b>错误提示</b> <span>演示：页面 toast ｜ 真机：wx.showToast</span></li>
+        <li><b>访问统计</b> <span>演示页不接入 ｜ 真机由发布面板注入应用 ID</span></li>
+        <li><b>跨设备同步</b> <span>两者都没有（本地存储，个人自用边界）</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phone-wrap">
+    <div class="phone-caption">小程序界面复刻 · 可交互</div>
+    <div class="phone">
+      <div class="notch">个人OS · 演示</div>
+      <div class="navbar">个人OS</div>
+      <div class="page">
+        <div class="hero">
+          <text class="date-label" id="dateLabel"></text>
+          <text class="greeting" id="greeting"></text>
+        </div>
+        <div class="stats-card">
+          <div class="stat-item">
+            <span class="stat-value" id="statDone">0/6</span>
+            <span class="stat-label">今日完成</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="statPercent">0%</span>
+            <span class="stat-label">完成度</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="statStreak">0</span>
+            <span class="stat-label">连续天数</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="section-title">今日六维</span>
+          <span class="section-hint">点一下即打卡</span>
+        </div>
+        <div class="dim-grid" id="dimGrid"></div>
+
+        <div class="section-head note-head">
+          <span class="section-title">金句 · 想法</span>
+          <span class="section-hint">记下今天的闪光</span>
+        </div>
+        <div class="note-input-row">
+          <input class="note-input" id="noteInput" type="text" maxlength="500"
+                 placeholder="一句话、一个念头、一段摘录" />
+          <button class="note-add" id="noteAdd">记下</button>
+        </div>
+        <div class="note-list" id="noteList"></div>
+
+        <div class="toolbar">
+          <button id="resetBtn" type="button">重置演示数据</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+    'use strict';
+
+    var DAILY_KEY = 'personal-os-demo-daily';
+    var NOTES_KEY = 'personal-os-demo-notes';
+
+    var DIMENSIONS = [
+        { id: 'time', label: '时间', hint: '今日计划' },
+        { id: 'energy', label: '精力', hint: '状态在线' },
+        { id: 'work', label: '工作', hint: '研发推进' },
+        { id: 'family', label: '家庭', hint: '孩子陪伴' },
+        { id: 'health', label: '运动', hint: '身体活动' },
+        { id: 'reading', label: '阅读', hint: '读书学习' }
+    ];
+
+    var idCounter = 0;
+
+    function pad(value) {
+        return value < 10 ? '0' + String(value) : String(value);
+    }
+
+    function dateKey(date) {
+        return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+    }
+
+    function todayAnchor() {
+        var now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    function readMap(key) {
+        try {
+            var value = window.localStorage.getItem(key);
+            if (!value) { return {}; }
+            var parsed = JSON.parse(value);
+            return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+        } catch (_) {
+            return {};
+        }
+    }
+
+    function writeMap(key, map) {
+        try {
+            window.localStorage.setItem(key, JSON.stringify(map));
+            return null;
+        } catch (_) {
+            return { code: 'CLIENT_EXCEPTION', message: '保存失败' };
+        }
+    }
+
+    function emptyDay() {
+        var result = {};
+        for (var i = 0; i < DIMENSIONS.length; i += 1) {
+            result[DIMENSIONS[i].id] = false;
+        }
+        return result;
+    }
+
+    function normalizeDay(record) {
+        var result = emptyDay();
+        if (record && typeof record === 'object' && !Array.isArray(record)) {
+            for (var i = 0; i < DIMENSIONS.length; i += 1) {
+                result[DIMENSIONS[i].id] = record[DIMENSIONS[i].id] === true;
+            }
+        }
+        return result;
+    }
+
+    function getDay(date) {
+        var map = readMap(DAILY_KEY);
+        return normalizeDay(map[dateKey(date)]);
+    }
+
+    function toggleDimension(date, dimensionId) {
+        var valid = DIMENSIONS.some(function (d) { return d.id === dimensionId; });
+        if (!valid) {
+            return { data: null, error: { code: 'INVALID_ID', message: '未知维度' } };
+        }
+        var key = dateKey(date);
+        var map = readMap(DAILY_KEY);
+        var current = normalizeDay(map[key]);
+        current[dimensionId] = !current[dimensionId];
+        map[key] = current;
+        var writeError = writeMap(DAILY_KEY, map);
+        if (writeError) {
+            return { data: null, error: writeError };
+        }
+        return { data: current, error: null };
+    }
+
+    function hasAny(record) {
+        if (!record || typeof record !== 'object' || Array.isArray(record)) {
+            return false;
+        }
+        return DIMENSIONS.some(function (d) { return record[d.id] === true; });
+    }
+
+    function getStats(date) {
+        var map = readMap(DAILY_KEY);
+        var day = normalizeDay(map[dateKey(date)]);
+        var doneCount = DIMENSIONS.reduce(function (sum, d) {
+            return sum + (day[d.id] ? 1 : 0);
+        }, 0);
+        var percent = Math.round((doneCount / DIMENSIONS.length) * 100);
+
+        var cursor = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        if (!hasAny(map[dateKey(cursor)])) {
+            cursor.setDate(cursor.getDate() - 1);
+        }
+        var streak = 0;
+        while (streak < 3660) {
+            if (!hasAny(map[dateKey(cursor)])) {
+                break;
+            }
+            streak += 1;
+            cursor.setDate(cursor.getDate() - 1);
+        }
+        return { doneCount: doneCount, total: DIMENSIONS.length, percent: percent, streak: streak };
+    }
+
+    function isValidNote(item) {
+        return item !== null && typeof item === 'object'
+            && typeof item.id === 'string'
+            && typeof item.text === 'string'
+            && typeof item.createdAt === 'number';
+    }
+
+    function listNotes(date) {
+        var map = readMap(NOTES_KEY);
+        var items = Array.isArray(map[dateKey(date)]) ? map[dateKey(date)] : [];
+        return items.filter(isValidNote).sort(function (a, b) { return b.createdAt - a.createdAt; });
+    }
+
+    function createNote(date, text) {
+        var content = typeof text === 'string' ? text.trim() : '';
+        if (content === '') {
+            return { data: null, error: { code: 'INVALID_PAYLOAD', message: '内容不能为空' } };
+        }
+        var now = Date.now();
+        idCounter = (idCounter + 1) % 1000000;
+        var note = { id: String(now) + '-' + String(idCounter), text: content.slice(0, 500), createdAt: now };
+        var map = readMap(NOTES_KEY);
+        var items = Array.isArray(map[dateKey(date)]) ? map[dateKey(date)].filter(isValidNote) : [];
+        items.unshift(note);
+        map[dateKey(date)] = items;
+        var writeError = writeMap(NOTES_KEY, map);
+        if (writeError) {
+            return { data: null, error: writeError };
+        }
+        return { data: note, error: null };
+    }
+
+    function removeNote(date, id) {
+        if (typeof id !== 'string' || id === '') {
+            return { data: null, error: { code: 'INVALID_ID', message: '缺少条目 id' } };
+        }
+        var map = readMap(NOTES_KEY);
+        var items = Array.isArray(map[dateKey(date)]) ? map[dateKey(date)].filter(isValidNote) : [];
+        var filtered = items.filter(function (item) { return item.id !== id; });
+        if (filtered.length === items.length) {
+            return { data: null, error: { code: 'NOT_FOUND', message: '条目不存在' } };
+        }
+        map[dateKey(date)] = filtered;
+        var writeError = writeMap(NOTES_KEY, map);
+        if (writeError) {
+            return { data: null, error: writeError };
+        }
+        return { data: { removed: 1 }, error: null };
+    }
+
+    function formatDateLabel(date) {
+        var week = ['日', '一', '二', '三', '四', '五', '六'][date.getDay()];
+        return (date.getMonth() + 1) + '月' + date.getDate() + '日 · 周' + week;
+    }
+
+    function greetingByHour(hour) {
+        if (hour < 6) { return '夜深了，早点休息'; }
+        if (hour < 11) { return '早上好，从一件小事开始'; }
+        if (hour < 14) { return '中午好，照顾好精力'; }
+        if (hour < 18) { return '下午好，稳步推进'; }
+        return '晚上好，回顾今天吧';
+    }
+
+    var toastTimer = null;
+    function toast(message) {
+        var el = document.getElementById('toast');
+        el.textContent = message;
+        el.classList.add('show');
+        if (toastTimer) { clearTimeout(toastTimer); }
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1600);
+    }
+
+    function renderDims(day) {
+        var grid = document.getElementById('dimGrid');
+        grid.innerHTML = '';
+        DIMENSIONS.forEach(function (d) {
+            var item = document.createElement('div');
+            item.className = 'dim-item' + (day[d.id] ? ' dim-done' : '');
+            item.setAttribute('data-id', d.id);
+            item.setAttribute('role', 'button');
+            item.setAttribute('tabindex', '0');
+
+            var check = document.createElement('div');
+            check.className = 'dim-check';
+            check.textContent = day[d.id] ? '✓' : '';
+
+            var label = document.createElement('span');
+            label.className = 'dim-label';
+            label.textContent = d.label;
+
+            var hint = document.createElement('span');
+            hint.className = 'dim-hint';
+            hint.textContent = d.hint;
+
+            item.appendChild(check);
+            item.appendChild(label);
+            item.appendChild(hint);
+            item.addEventListener('click', function () { onToggle(d.id); });
+            item.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onToggle(d.id); }
+            });
+            grid.appendChild(item);
+        });
+    }
+
+    function renderNotes(date) {
+        var list = document.getElementById('noteList');
+        list.innerHTML = '';
+        var notes = listNotes(date);
+        if (notes.length === 0) {
+            var empty = document.createElement('div');
+            empty.className = 'note-empty';
+            empty.textContent = '还没有记录，写下第一条吧';
+            list.appendChild(empty);
+            return;
+        }
+        notes.forEach(function (note) {
+            var item = document.createElement('div');
+            item.className = 'note-item';
+
+            var text = document.createElement('span');
+            text.className = 'note-text';
+            text.textContent = note.text;
+
+            var remove = document.createElement('span');
+            remove.className = 'note-remove';
+            remove.textContent = '删除';
+            remove.setAttribute('role', 'button');
+            remove.setAttribute('tabindex', '0');
+            remove.addEventListener('click', function () { onRemove(note.id); });
+            remove.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRemove(note.id); }
+            });
+
+            item.appendChild(text);
+            item.appendChild(remove);
+            list.appendChild(item);
+        });
+    }
+
+    function refresh() {
+        var today = todayAnchor();
+        var day = getDay(today);
+        var stats = getStats(today);
+        document.getElementById('dateLabel').textContent = formatDateLabel(today);
+        document.getElementById('greeting').textContent = greetingByHour(new Date().getHours());
+        document.getElementById('statDone').textContent = stats.doneCount + '/' + stats.total;
+        document.getElementById('statPercent').textContent = stats.percent + '%';
+        document.getElementById('statStreak').textContent = String(stats.streak);
+        renderDims(day);
+        renderNotes(today);
+    }
+
+    function onToggle(id) {
+        var result = toggleDimension(todayAnchor(), id);
+        if (result.error) {
+            toast(result.error.message);
+            return;
+        }
+        refresh();
+    }
+
+    function onAdd() {
+        var input = document.getElementById('noteInput');
+        var result = createNote(todayAnchor(), input.value);
+        if (result.error) {
+            toast(result.error.message);
+            return;
+        }
+        input.value = '';
+        refresh();
+        toast('已记下');
+    }
+
+    function onRemove(id) {
+        if (!window.confirm('删除这条记录？删除后无法恢复。')) {
+            return;
+        }
+        var result = removeNote(todayAnchor(), id);
+        if (result.error) {
+            toast(result.error.message);
+            return;
+        }
+        refresh();
+    }
+
+    function onReset() {
+        if (!window.confirm('清空演示数据？这会重置六维打卡与金句。')) {
+            return;
+        }
+        try {
+            window.localStorage.removeItem(DAILY_KEY);
+            window.localStorage.removeItem(NOTES_KEY);
+        } catch (_) {}
+        refresh();
+        toast('已重置');
+    }
+
+    document.getElementById('noteAdd').addEventListener('click', onAdd);
+    document.getElementById('noteInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { onAdd(); }
+    });
+    document.getElementById('resetBtn').addEventListener('click', onReset);
+
+    refresh();
+}());
+</script>
+</body>
+</html>

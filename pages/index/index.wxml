@@ -1,0 +1,66 @@
+<view class="page">
+    <view class="hero">
+        <text class="date-label">{{dateLabel}}</text>
+        <text class="greeting">{{greeting}}</text>
+    </view>
+
+    <view class="stats-card">
+        <view class="stat-item">
+            <text class="stat-value">{{stats.doneCount}}/{{stats.total}}</text>
+            <text class="stat-label">今日完成</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+            <text class="stat-value">{{stats.percent}}%</text>
+            <text class="stat-label">完成度</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+            <text class="stat-value">{{stats.streak}}</text>
+            <text class="stat-label">连续天数</text>
+        </view>
+    </view>
+
+    <view class="section-head">
+        <text class="section-title">今日六维</text>
+        <text class="section-hint">点一下即打卡</text>
+    </view>
+    <view class="dim-grid">
+        <view
+            class="dim-item {{item.done ? 'dim-done' : ''}}"
+            wx:for="{{dimensions}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="handleToggle">
+            <view class="dim-check">{{item.done ? '✓' : ''}}</view>
+            <text class="dim-label">{{item.label}}</text>
+            <text class="dim-hint">{{item.hint}}</text>
+        </view>
+    </view>
+
+    <view class="section-head note-head">
+        <text class="section-title">金句 · 想法</text>
+        <text class="section-hint">记下今天的闪光</text>
+    </view>
+    <view class="note-input-row">
+        <input
+            class="note-input"
+            value="{{noteDraft}}"
+            placeholder="一句话、一个念头、一段摘录"
+            maxlength="500"
+            confirm-type="done"
+            bindinput="onNoteInput"
+            bindconfirm="handleAddNote" />
+        <button class="note-add" size="mini" bindtap="handleAddNote">记下</button>
+    </view>
+
+    <view class="note-list" wx:if="{{notes.length > 0}}">
+        <view class="note-item" wx:for="{{notes}}" wx:key="id">
+            <text class="note-text">{{item.text}}</text>
+            <text class="note-remove" data-id="{{item.id}}" bindtap="handleRemoveNote">删除</text>
+        </view>
+    </view>
+    <view class="note-empty" wx:else>
+        <text>还没有记录，写下第一条吧</text>
+    </view>
+</view>

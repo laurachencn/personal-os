@@ -1,0 +1,30 @@
+{
+  "name": "personal-os-miniprogram",
+  "version": "1.0.0",
+  "description": "个人OS：六维每日记录与金句想法速记的微信小程序（本地存储、零后端）",
+  "license": "MIT",
+  "keywords": [
+    "wechat-miniprogram",
+    "habit-tracker",
+    "personal-os",
+    "local-storage"
+  ],
+  "private": true,
+  "scripts": {
+    "test": "node tests/store.test.js && node tests/demo-dom-test.js",
+    "test:store": "node tests/store.test.js",
+    "test:demo": "node tests/demo-dom-test.js",
+    "check": "sh tests/run-all.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laurachencn/personal-os.git"
+  },
+  "homepage": "https://github.com/laurachencn/personal-os#readme",
+  "bugs": {
+    "url": "https://github.com/laurachencn/personal-os/issues"
+  },
+  "dependencies": {
+    "@tencent-ai/workbuddy-analytics": "^0.1.1"
+  }
+}
