@@ -1,5 +1,5 @@
 {
-  "desc": "WorkBuddy 原生微信小程序基础模板站点地图",
+  "desc": "个人OS 站点地图：单页应用，允许全部页面被微信索引",
   "rules": [
     {
       "action": "allow",
