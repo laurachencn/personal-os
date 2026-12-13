@@ -100,14 +100,14 @@ code {
   font-weight: 600;
   border-bottom: 1px solid #eef0f3;
 }
-.page { box-sizing: border-box; padding: 20px 16px 36px; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: #1f2329; }
+.page { box-sizing: border-box; padding: 20px 16px 36px; padding-bottom: calc(36px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: #1f2329; }
 .hero { display: flex; flex-direction: column; margin-bottom: 14px; }
 .date-label { color: #8a9099; font-size: 12px; letter-spacing: 0.5px; }
 .greeting { margin-top: 5px; color: #1f2329; font-size: 20px; font-weight: 700; line-height: 1.3; }
 .stats-card { display: flex; align-items: center; justify-content: space-around; padding: 16px 8px; border-radius: 12px; background: var(--blue); }
-.stat-item { display: flex; flex: 1; flex-direction: column; align-items: center; }
+.stat-item { display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: center; }
 .stat-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.28); }
-.stat-value { color: #fff; font-size: 22px; font-weight: 700; line-height: 1.1; }
+.stat-value { color: #fff; font-size: 22px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
 .stat-label { margin-top: 5px; color: rgba(255,255,255,0.82); font-size: 11px; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 2px 9px; }
 .note-head { margin-top: 20px; }
@@ -115,7 +115,7 @@ code {
 .section-hint { color: #9aa0a8; font-size: 11px; }
 .dim-grid { display: flex; flex-wrap: wrap; }
 .dim-item {
-  box-sizing: border-box; display: flex; width: calc(33.333% - 9px); min-height: 84px;
+  box-sizing: border-box; display: flex; width: calc((100% - 18px) / 3); min-height: 84px;
   margin: 0 9px 9px 0; padding: 12px 10px; align-items: flex-start; flex-direction: column;
   border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
@@ -128,17 +128,17 @@ code {
   border: 1px solid #cbd0d6; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 700;
 }
 .dim-done .dim-check { border-color: var(--green); background: var(--green); }
-.dim-label { margin-top: 8px; font-size: 15px; font-weight: 600; }
-.dim-hint { margin-top: 3px; color: #9aa0a8; font-size: 11px; }
+.dim-label { margin-top: 8px; font-size: 15px; font-weight: 600; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dim-hint { margin-top: 3px; color: #9aa0a8; font-size: 11px; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .note-input-row { display: flex; align-items: center; }
 .note-input {
-  box-sizing: border-box; flex: 1; height: 42px; padding: 0 12px;
+  box-sizing: border-box; flex: 1; min-width: 0; height: 42px; padding: 0 12px;
   border: 1px solid var(--line); border-radius: 8px; background: #fff;
   font-size: 13px; font-family: inherit; outline: none;
 }
 .note-input:focus { border-color: #9dbdf0; }
 .note-add {
-  margin-left: 8px; height: 42px; padding: 0 14px; border: 0; border-radius: 8px;
+  flex: none; white-space: nowrap; margin-left: 8px; height: 42px; padding: 0 14px; border: 0; border-radius: 8px;
   background: var(--blue); color: #fff; font-size: 13px; font-family: inherit; cursor: pointer;
 }
 .note-add:hover { background: #0f5bc4; }
@@ -147,8 +147,8 @@ code {
   display: flex; align-items: flex-start; justify-content: space-between;
   padding: 12px; margin-bottom: 8px; border-radius: 8px; background: #fff;
 }
-.note-text { flex: 1; color: #3a3f47; font-size: 13px; line-height: 1.6; word-break: break-all; }
-.note-remove { margin-left: 10px; color: var(--red); font-size: 12px; cursor: pointer; white-space: nowrap; }
+.note-text { flex: 1; min-width: 0; color: #3a3f47; font-size: 13px; line-height: 1.6; word-break: break-word; overflow-wrap: break-word; }
+.note-remove { flex: none; margin-left: 6px; padding: 4px; color: var(--red); font-size: 12px; line-height: 1.6; cursor: pointer; white-space: nowrap; }
 .note-empty { padding: 24px 0; color: #b0b5bc; font-size: 13px; text-align: center; }
 .toolbar { margin-top: 14px; text-align: center; }
 .toolbar button {

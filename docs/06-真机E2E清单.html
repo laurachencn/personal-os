@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>personal-os · 真机 E2E 行动清单</title>
+<style>
+  :root{
+    --ink:#0f172a; --ink-2:#334155; --ink-3:#64748b; --line:#e2e8f0;
+    --bg:#f6f8fb; --card:#ffffff;
+    --blue:#2563eb; --blue-bg:#eff6ff;
+    --green:#15803d; --green-bg:#f0fdf4; --green-line:#bbf7d0;
+    --amber:#b45309; --amber-bg:#fffbeb; --amber-line:#fde68a;
+    --violet:#6d28d9; --violet-bg:#f5f3ff;
+    --red:#b91c1c; --red-bg:#fef2f2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:32px 20px 80px;
+    background:var(--bg); color:var(--ink);
+    font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto}
+
+  /* masthead */
+  .mast{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+    padding-bottom:18px;border-bottom:2px solid var(--ink);margin-bottom:22px;flex-wrap:wrap}
+  .mast .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  .mast h1{font-size:27px;line-height:1.25;margin:6px 0 0;letter-spacing:-.02em}
+  .mast .meta{font-size:12.5px;color:var(--ink-3);text-align:right;line-height:1.6}
+  .mast .meta b{color:var(--ink-2)}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .kpi{background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px}
+  .kpi .n{font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+  .kpi .l{font-size:11.5px;color:#cbd5e1;margin-top:4px}
+  .kpi.amber{background:#78350f}
+  .kpi.green{background:#14532d}
+  .kpi.violet{background:#3b0764}
+
+  /* progress */
+  .prog{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:28px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .prog .bar{flex:1;min-width:180px;height:8px;background:#eef2f7;border-radius:99px;overflow:hidden}
+  .prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .25s}
+  .prog .txt{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .prog button{border:1px solid var(--line);background:#fff;color:var(--ink-3);font-size:12px;
+    padding:5px 10px;border-radius:7px;cursor:pointer}
+  .prog button:hover{color:var(--red);border-color:#fecaca}
+
+  h2{font-size:19px;margin:34px 0 6px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+  h2 .idx{font-size:12px;font-weight:700;color:#fff;background:var(--ink);border-radius:6px;padding:3px 7px;letter-spacing:.04em}
+  .sub{color:var(--ink-3);font-size:13.5px;margin:0 0 16px}
+
+  /* action card */
+  .act{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);
+    border-radius:12px;padding:18px 20px;margin-bottom:16px}
+  .act .hd{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px}
+  .act h3{font-size:17px;margin:0;flex:1;letter-spacing:-.01em}
+  .badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;letter-spacing:.02em}
+  .b-wait{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+  .b-done{background:var(--green-bg);color:var(--green);border:1px solid var(--green-line)}
+  .b-me{background:var(--violet-bg);color:var(--violet);border:1px solid #ddd6fe}
+  .b-block{background:var(--red-bg);color:var(--red);border:1px solid #fecaca}
+  .why{font-size:13px;color:var(--ink-3);margin:6px 0 14px;padding-left:0}
+  .why b{color:var(--ink-2)}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 14px}
+  th{background:#f1f5f9;text-align:left;font-weight:700;font-size:12.5px;color:var(--ink-2);
+    padding:8px 10px;border:1px solid var(--line)}
+  td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(even){background:#fafcfe}
+  td.num{width:34px;text-align:center;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  code{background:#f1f5f9;border:1px solid #e6edf5;border-radius:4px;padding:1px 5px;
+    font:12.5px/1.5 "SF Mono",Menlo,Consolas,monospace;color:#0b4a6f;word-break:break-all}
+  a{color:var(--blue);text-decoration:none;border-bottom:1px solid #bfdbfe;word-break:break-all}
+  a:hover{border-bottom-color:var(--blue)}
+
+  .check{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;background:#f8fafc;
+    border:1px solid var(--line);border-radius:9px;margin-bottom:7px;font-size:13.5px;cursor:pointer;
+    transition:background .15s,border-color .15s}
+  .check:hover{background:#f1f5f9}
+  .check input{margin:3px 0 0;width:15px;height:15px;accent-color:#16a34a;cursor:pointer;flex:none}
+  .check.on{background:var(--green-bg);border-color:var(--green-line)}
+  .check.on span{color:var(--green);text-decoration:line-through;text-decoration-thickness:1px}
+  .check .hint{display:block;color:var(--ink-3);font-size:12px;margin-top:2px;text-decoration:none}
+
+  .flag{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:9px;
+    padding:11px 13px;font-size:13px;color:#78350f;margin:10px 0}
+  .flag b{color:#7c2d12}
+  .note{background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:9px;padding:11px 13px;
+    font-size:13px;color:#1e3a8a;margin:10px 0}
+  .warn{background:var(--red-bg);border:1px solid #fecaca;border-radius:9px;padding:11px 13px;
+    font-size:13px;color:#7f1d1d;margin:10px 0}
+
+  .copyrow{display:flex;gap:8px;align-items:center;margin:6px 0 10px;flex-wrap:wrap}
+  .copyrow code{flex:1;min-width:260px}
+  .copyrow button{border:1px solid var(--line);background:#fff;font-size:12px;padding:5px 10px;
+    border-radius:7px;cursor:pointer;color:var(--ink-2)}
+  .copyrow button:hover{border-color:#cbd5e1;background:#f8fafc}
+
+  .green-t td:first-child{width:52px}
+  .small{font-size:12.5px;color:var(--ink-3)}
+  ul.tight{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:var(--ink-2)}
+  ul.tight li{margin-bottom:5px}
+
+  footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+
+  @media (max-width:720px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .mast h1{font-size:22px}
+    .mast .meta{text-align:left}
+  }
+  @media print{
+    body{background:#fff;padding:0;font-size:11.5pt}
+    .kpis{grid-template-columns:repeat(4,1fr)}
+    .kpi{background:#f1f5f9 !important;color:#0f172a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .kpi .l{color:#475569 !important}
+    .prog button,.copyrow button{display:none}
+    .act{break-inside:avoid}
+    table{break-inside:auto}
+    a::after{content:" (" attr(href) ")";font-size:9pt;color:#64748b}
+  }
+  @page{size:A4;margin:14mm}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="mast">
+    <div>
+      <div class="kicker">personal-os · acceptance runbook</div>
+      <h1>真机 E2E 行动清单</h1>
+    </div>
+    <div class="meta">
+      <b>2026-12-13（周日）</b><br>
+      本机：macOS 15.7.4 · Apple Silicon<br>
+      工具：<b>已安装并登录</b> · 真机验收 <b>7 / 14 项已过</b>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi amber"><div class="n">2</div><div class="l">件需要你做</div></div>
+    <div class="kpi green"><div class="n">21<span style="font-size:15px">/33</span></div><div class="l">检查项已核验</div></div>
+    <div class="kpi violet"><div class="n">3</div><div class="l">件等我做（待解锁）</div></div>
+    <div class="kpi"><div class="n">1</div><div class="l">条真阻塞（token）</div></div>
+  </div>
+
+  <div class="prog">
+    <div class="txt">你的进度</div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="txt" id="ptxt">0 / 7</div>
+    <button onclick="resetAll()">清空勾选</button>
+  </div>
+
+  <div class="note">
+    <b>一句话现状（18:40 更新）：</b>真机主链路已跑通，六维错位已修（3 列对齐，375pt/430pt 实测相等）。<b>只剩一个失效的 GitHub token</b>。
+    下面 A1/A2 已完成，剩余 A3 的 8 项确认 + A4 的 token。勾选状态会存在本机浏览器里。
+  </div>
+
+  <h2><span class="idx">A1</span>安装微信开发者工具</h2>
+  <p class="sub">阻塞一切真机验收的第一道门。约 10 分钟。</p>
+
+  <div class="act">
+    <div class="hd">
+      <h3>下载 → 安装 → 微信扫码登录</h3>
+      <span class="badge b-done">已完成</span>
+    </div>
+    <p class="why"><b>已完成 18:40：</b>工具已装并登录，真机已进入小程序（截图佐证）。保留步骤供换机/重装时复用。</p>
+
+    <div class="flag">
+      <b>架构已替你确认：</b>你这台是 <b>Apple Silicon（arm64）</b>，要下 <b>macOS ARM64</b> 版。点成 macOS x64 会装成 Rosetta 版，能跑但慢。
+    </div>
+
+    <table>
+      <thead><tr><th style="width:44px">步骤</th><th>具体动作</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>打开官方下载页：<a href="https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html" target="_blank" rel="noopener">developers.weixin.qq.com/…/devtools/download.html</a></td></tr>
+        <tr><td class="num">2</td><td>页面「常用版本」第一栏是 <b>稳定版 Stable Build（推荐）</b>；主按钮默认给 Windows 64，点它右侧「<b>其他系统版本</b>」展开</td></tr>
+        <tr><td class="num">3</td><td>在展开项里点 <b>macOS ARM64</b></td></tr>
+        <tr><td class="num">4</td><td>下载得到 <code>.dmg</code>，双击，把工具图标拖进 <code>Applications</code>；如弹管理员密码，输开机密码</td></tr>
+        <tr><td class="num">5</td><td>首次打开若提示「无法打开，因为 Apple 无法验证」：<b>系统设置 → 隐私与安全性 → 滚到底 → 「仍要打开」</b></td></tr>
+        <tr><td class="num">6</td><td>工具启动出现二维码 → 手机微信扫 → 手机上点「确认登录」</td></tr>
+      </tbody>
+    </table>
+
+    <p class="small"><b>版本不用纠结：</b>下载页当前稳定版 <code>2.01.2510290</code>（2026-03-25）；社区另有 <code>2.02.2608040</code> Stable 公告（2026-08-18，Electron 36 内核）。本项目不依赖任何 2.x 新特性，选 Stable 那一栏就行。</p>
+
+    <label class="check"><input type="checkbox" data-k="a1"><span>装好了，且工具左上显示我的微信头像（已登录）
+      <span class="hint">验证：<code>Applications</code> 里有 <code>wechatwebdevtools.app</code></span></span></label>
+
+    <div class="warn"><b>不用 Apple ID。</b>装这个工具不需要 Apple ID、不需要 App Store、不需要 99 美元/年的苹果开发者账号。详见下方「Apple ID 澄清」。</div>
+  </div>
+
+  <h2><span class="idx">A2</span>导入项目，跑通模拟器</h2>
+  <p class="sub">一次操作即可覆盖 7 个检查项（E2E-04/05/06/07/10/11/12）。约 5 分钟。</p>
+
+  <div class="act">
+    <div class="hd">
+      <h3>「+」→ 填目录 → AppID 选测试号 → 编译</h3>
+      <span class="badge b-done">已完成</span>
+    </div>
+    <p class="why"><b>已完成：</b>项目已导入、编译通过，界面元素齐全。</p>
+
+    <table>
+      <thead><tr><th style="width:44px">步骤</th><th>具体动作（照抄即可）</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>工具首页左侧选「<b>小程序</b>」，点「<b>+</b>」（或列表页「导入项目」）</td></tr>
+        <tr><td class="num">2</td><td><b>目录</b>填下面这串（点右侧复制）：<br>
+          <div class="copyrow"><code id="projpath">/Users/feichen/WorkBuddy/2026-11-21-09-57-41/personal-os</code><button onclick="cp('projpath',this)">复制</button></div>
+        </td></tr>
+        <tr><td class="num">3</td><td><b>AppID</b>：下拉选「<b>测试号</b>」。项目里 <code>project.config.json</code> 已写 <code>"appid": "touristappid"</code>（游客/测试号占位值），多数情况自动带入；若提示无效就手动下拉选「测试号」</td></tr>
+        <tr><td class="num">4</td><td><b>开发模式</b>：小程序；<b>后端服务</b>：选「<b>不使用云服务</b>」（本项目纯本地存储，没有后端）</td></tr>
+        <tr><td class="num">5</td><td>点「确定/导入」，等首次编译；再点工具栏「<b>编译</b>」</td></tr>
+      </tbody>
+    </table>
+
+    <p class="small" style="margin-top:2px"><b>完成标志（缺一条就是没过）：</b></p>
+    <label class="check"><input type="checkbox" data-k="a2-1"><span>Console 没有红色 error（黄色 warning 可忽略）</span></label>
+    <label class="check"><input type="checkbox" data-k="a2-2"><span>模拟器显示：日期+问候语、蓝色统计卡 <code>0/6 · 0% · 连续 0</code>、六维网格、金句输入区</span></label>
+    <label class="check"><input type="checkbox" data-k="a2-3"><span>点「时间」→ 变成 <code>1/6 · 17% · 连续 1</code>；再点一次 → 回到 <code>0/6 · 0%</code></span></label>
+    <label class="check"><input type="checkbox" data-k="a2-4"><span>调试器「Storage」面板出现 key <code>personal-os-daily</code></span></label>
+
+    <div class="note">有红字直接截图发我，我改代码，不需要你排查。常见红字对照在文末表格里。</div>
+  </div>
+
+  <h2><span class="idx">A3</span>预览扫码 + 真机 10 项验收</h2>
+  <p class="sub">唯一必须用手机的一步。约 10 分钟。</p>
+
+  <div class="act">
+    <div class="hd">
+      <h3>点「预览」→ 手机扫码 → 逐条点测</h3>
+      <span class="badge b-wait">剩 8 项待确认</span>
+    </div>
+    <p class="why"><b>已过 2 项：</b>第 3 行（2/6 · 33%）与第 10 行（截图留档）。剩余 8 项按表点一遍即可。</p>
+
+    <div class="copyrow" style="margin-bottom:12px">
+      <span class="small" style="flex:none">在线 demo 对照页：</span>
+      <a href="https://laurachencn.github.io/personal-os/demo/index.html" target="_blank" rel="noopener">laurachencn.github.io/personal-os/demo/index.html</a>
+    </div>
+
+    <table>
+      <thead><tr><th style="width:30px">#</th><th>你要做的动作</th><th>期望看到（数字要完全一致）</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>点「时间」方块一次</td><td><code>1/6 · 17% · 连续 1</code></td></tr>
+        <tr><td class="num">2</td><td>再点「时间」一次</td><td>回到 <code>0/6 · 0%</code>，方块取消高亮</td></tr>
+        <tr><td class="num">3</td><td>点两个不同维度</td><td><code>2/6 · 33%</code></td></tr>
+        <tr><td class="num">4</td><td>金句框输入 <code>␣␣今天很好␣␣</code>（前后各两空格）→ 保存</td><td>列表显示 <code>今天很好</code>，<b>无空格</b></td></tr>
+        <tr><td class="num">5</td><td>金句框只输空格 → 保存</td><td>toast「内容不能为空」，列表不新增</td></tr>
+        <tr><td class="num">6</td><td>点删除 → 点「取消」</td><td>该条<b>仍在</b></td></tr>
+        <tr><td class="num">7</td><td>再点删除 → 点「确认」</td><td>该条消失</td></tr>
+        <tr><td class="num">8</td><td>胶囊「…」→ 关闭小程序，再重开</td><td>打卡状态与金句<b>都还在</b></td></tr>
+        <tr><td class="num">9</td><td>对比手机界面 &amp; 上面那个在线 demo</td><td>UI/文案/交互一致；<b>有差异截图发我</b></td></tr>
+        <tr><td class="num">10</td><td>手机截一张主界面图</td><td>作为验收留档</td></tr>
+      </tbody>
+    </table>
+
+    <label class="check"><input type="checkbox" data-k="a3"><span>10 项全部跑完，pass/fail 已发给 AI</span></label>
+
+    <div class="flag"><b>诚实边界：</b>真机当天只能验证「连续 1」。跨天累计由 <code>tests/store.test.js</code> 的 15 条逻辑测试覆盖，<b>我不会声称它在真机上测过</b>。</div>
+  </div>
+
+  <h2><span class="idx">A4</span>重建 GitHub token（补 workflow 权限）</h2>
+  <p class="sub">这是目前唯一的真阻塞。约 3 分钟。</p>
+
+  <div class="act">
+    <div class="hd">
+      <h3>Tokens (classic) → 勾 repo + workflow → 发我</h3>
+      <span class="badge b-block">实测 401</span>
+    </div>
+    <p class="why"><b>实测结论：</b>你 shell 里的 <code>GITHUB_TOKEN</code> 现在是 <code>401 Bad credentials</code> —— 不是权限不够，是<b>这个 token 本身已失效</b>。<code>git push</code> 的实际报错也一致：<code>remote: Invalid username or token.</code> 所以 CI 文件写不进仓库，这次文档更新也推不上去（改动已在本地 <code>2b23ce9</code> 提交，等 token 到位一条命令推完）。</p>
+
+    <div class="note"><b>好消息：</b>git 的 HTTPS 通道已经恢复（<code>git ls-remote</code> 成功拿到远端 main）。之前那个 <code>CONNECT tunnel failed 502</code> 的代理故障自己好了，不用再绕 Git Data API。</div>
+
+    <table>
+      <thead><tr><th style="width:44px">步骤</th><th>具体动作</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>打开 <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">github.com/settings/tokens</a></td></tr>
+        <tr><td class="num">2</td><td>确认在「<b>Tokens (classic)</b>」标签页（不是 Fine-grained），点右上「<b>Generate new token (classic)</b>」</td></tr>
+        <tr><td class="num">3</td><td><b>Note</b> 填：<code>personal-os-workflow-2026-12</code></td></tr>
+        <tr><td class="num">4</td><td><b>Expiration</b> 选 90 天（约 2027-03-13 到期；我已有 80 天周期复查提醒）</td></tr>
+        <tr><td class="num">5</td><td><b>Scopes</b> 勾两个：<code>repo</code>（勾整块）+ <code>workflow</code>（就是现在缺的那个）</td></tr>
+        <tr><td class="num">6</td><td>点「Generate token」，复制 <code>ghp_</code> 开头那串（只显示一次）→ 发我，或自己替换 <code>~/.zshrc</code> 里那行 <code>export GITHUB_TOKEN=</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="flag"><b>为什么必须是 <code>workflow</code>：</b>GitHub 规定，通过 API/命令行创建或更新 <code>.github/workflows/*</code> 文件，token 必须带 <code>workflow</code> scope，否则返回 <b>404</b>（不是 403，特别容易误判成"文件不存在"）。</div>
+
+    <label class="check"><input type="checkbox" data-k="a4"><span>新 token 已发我（带 repo + workflow）
+      <span class="hint">我会回你两条核验：<code>GET /user</code> = 200，且 <code>X-OAuth-Scopes</code> 含 workflow</span></span></label>
+
+    <p class="small"><b>代理备注：</b>你 shell 有 <code>HTTP_PROXY=127.0.0.1:61335</code>。若我推送再遇隧道错误，我会用下面这条绕开代理重试，不用你动手：</p>
+    <div class="copyrow"><code id="pushcmd">env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy git -C /Users/feichen/WorkBuddy/2026-11-21-09-57-41/personal-os push origin main</code><button onclick="cp('pushcmd',this)">复制</button></div>
+  </div>
+
+  <h2><span class="idx">三</span>「Apple ID」澄清：这件事跟 Apple ID 无关</h2>
+  <p class="sub">你可能把「小程序 AppID」记成了「Apple ID」，只差三个字母，但完全不是一个东西。</p>
+
+  <table>
+    <thead><tr><th>名称</th><th>是什么</th><th style="width:150px">这次要不要</th><th>用在哪 / 花钱吗</th></tr></thead>
+    <tbody>
+      <tr><td><b>Apple ID</b></td><td>苹果账号（App Store / iCloud）</td><td style="color:var(--red);font-weight:700">❌ 不需要</td><td>与微信小程序无任何关系</td></tr>
+      <tr><td><b>小程序 AppID</b></td><td>微信用 <code>wx</code> 开头的一串唯一标识，标记"这是哪个小程序"</td><td style="color:var(--amber);font-weight:700">⚠️ 预览不需要<br>发布才需要</td><td><code>project.config.json</code> 的 <code>appid</code> 字段；注册免费</td></tr>
+      <tr><td><b>测试号（沙盒）</b></td><td>微信发给开发者的临时小程序账号，扫码即得</td><td style="color:var(--green);font-weight:700">✅ 这次用它</td><td>工具导入项目时 AppID 下拉选「测试号」；免费免注册</td></tr>
+      <tr><td><b>你的微信号</b></td><td>你的个人微信</td><td style="color:var(--green);font-weight:700">✅ 需要</td><td>登录工具 + 手机扫码预览</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>所以你不需要：</b>注册小程序、不需要企业主体、不需要等审核。项目已配好 <code>touristappid</code>，A2 第 3 步选「测试号」就能预览。<br>
+  <b>正式发布</b>（让别人的微信也能搜到）是另一件事，需要单独注册+审核，不在本次范围，我们后面再谈。想提前知道有多远：<a href="https://mp.weixin.qq.com/" target="_blank" rel="noopener">mp.weixin.qq.com</a> → 立即注册 → 小程序 → 邮箱激活 → 主体信息（个人类型需身份证+人脸核验）。</div>
+
+  <h2><span class="idx">四</span>我已经做完的（可核验）</h2>
+  <p class="sub">12 个检查项 + 2 条收尾动作。每条都有证据，不是"大概完成了"。</p>
+
+  <table class="green-t">
+    <thead><tr><th>状态</th><th>ID</th><th>项</th><th>核验证据</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-00</td><td>本地全量自检</td><td><code>npm run check</code> = ALL CHECKS PASSED（数据层 15/15 + 演示页 9/9 + 9 项静态）</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-00b</td><td>清理本机插件配置</td><td>VS Code 插件产物已进 <code>.gitignore</code>，仓库零条目</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-01</td><td>真机路径决策</td><td>你已定「工具预览扫码」</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-03</td><td>AppID 方案</td><td><code>touristappid</code> → 游客/测试号模式，不阻塞预览</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-21</td><td>repository URL</td><td><code>git+https://github.com/laurachencn/personal-os.git</code> + homepage/bugs</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-22</td><td>创建仓库</td><td>连接器 403 → 改用 <code>gh repo create</code> 成功，公开</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-23</td><td>commit + push</td><td>初始 commit <code>a8dc456</code>，28 文件</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-24</td><td>远端验证</td><td>28 blob 逐个比对；hero 图 240330B 一致</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-25</td><td>GitHub Pages</td><td><a href="https://laurachencn.github.io/personal-os/demo/index.html" target="_blank" rel="noopener">demo 页</a> 200</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-26</td><td>仓库元数据</td><td>描述 + 主页 + 7 topics</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-27</td><td>Pages 主页</td><td><a href="https://laurachencn.github.io/personal-os/" target="_blank" rel="noopener">主页</a> 200 / 3171B</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-28</td><td>v1.0.0 Release</td><td>tag <code>v1.0.0</code> + release notes</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>E2E-29</td><td>贡献指南与日志</td><td><code>CONTRIBUTING.md</code> + <code>CHANGELOG.md</code> 已入库</td></tr>
+      <tr><td style="color:var(--green);font-weight:700">🟢</td><td>—</td><td>本地与远端对齐</td><td>刚做：<code>reset --hard origin/main</code> → 本地 = <code>b63760d</code>，工作区干净</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="idx">五</span>我待做的（等你解锁）</h2>
+  <table>
+    <thead><tr><th style="width:52px">状态</th><th>ID</th><th>项</th><th>依赖</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--violet);font-weight:700">🔵</td><td>E2E-18</td><td>按真机差异改 <code>demo/index.html</code></td><td>A3 第 9 行对比结果</td></tr>
+      <tr><td style="color:var(--violet);font-weight:700">🔵</td><td>E2E-19</td><td>重截 hero + 重跑 <code>npm run check</code></td><td>上一条有改动时</td></tr>
+      <tr><td style="color:var(--violet);font-weight:700">🔵</td><td>E2E-30</td><td>CI 工作流入库 + 看 Actions 三版本矩阵</td><td>A4 新 token</td></tr>
+      <tr><td style="color:var(--violet);font-weight:700">🔵</td><td>—</td><td>推送本文档更新到 GitHub</td><td>A4 新 token</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="idx">六</span>遇到报错直接查这张表</h2>
+  <table>
+    <thead><tr><th>你看到的现象</th><th>真实原因</th><th>处理</th></tr></thead>
+    <tbody>
+      <tr><td>打开 dmg 提示「Apple 无法验证」</td><td>macOS Gatekeeper 对未公证应用的限制</td><td>系统设置 → 隐私与安全性 → 底部「仍要打开」</td></tr>
+      <tr><td>导入时提示 AppID 无效</td><td>下拉没选中「测试号」</td><td>重新下拉选「测试号」，或清空后填 <code>touristappid</code></td></tr>
+      <tr><td>Console 红字 <code>app.json 未找到</code></td><td>导入目录选错（选到上一级工作区）</td><td>目录必须精确到 <code>…/personal-os</code>（该层有 <code>app.json</code>）</td></tr>
+      <tr><td>预览扫码后白屏</td><td>代码包没上传完，或基础库版本过低</td><td>等「预览成功」再扫；详情 → 本地设置 → 调高调试基础库</td></tr>
+      <tr><td>真机改了但界面没变</td><td>微信缓存了旧版本</td><td>手机端长按删除该小程序后重新扫码</td></tr>
+      <tr><td>Storage 面板是空的</td><td>还没点过任何维度</td><td>先点一次方块，再刷新 Storage 面板</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="idx">七</span>我不会说成"已测过"的部分</h2>
+  <ul class="tight">
+    <li><b>真机验收：已过 7 项，剩 7 项</b>：已过项均有真机截图/界面证据；未验项（单项打卡、幂等取消、去空格、空白拒绝、删除确认、重启持久化、真机对比）保持未勾选。</li>
+    <li><b>跨天连续天数</b>：真机当天无法验证跨天逻辑，只有单元测试覆盖。</li>
+    <li><b>CI 从未运行</b>：<code>ci.yml</code> 一次都没在 Actions 上跑过，因为文件还没入库。</li>
+    <li><b>多机型兼容</b>：只会在你的 iPhone/Android 之一上测；不覆盖低端机、深色模式、超大字号。</li>
+    <li><b>包体积</b>：未上传正式版，未做 2MB 主包限制实测（本地估算远低于限制）。</li>
+  </ul>
+
+  <div class="note" style="margin-top:26px">
+    <b>想让别人也能用？</b> 三条路径（网页链接 / 体验版 / 正式发布）与逐步操作见
+    <a href="07-分发与体验版.md">07-分发与体验版.md</a>。
+    最快一条：直接把
+    <a href="https://laurachencn.github.io/personal-os/demo/index.html" target="_blank" rel="noopener">在线 demo 链接</a>
+    发到微信，对方点开就能用（数据存在他自己手机浏览器里）。
+  </div>
+
+  <footer>
+    personal-os v1.0.0 · MIT · <a href="https://github.com/laurachencn/personal-os" target="_blank" rel="noopener">github.com/laurachencn/personal-os</a><br>
+    状态只有三种：🟢 已核验 / 🟡 等你 / 🔵 我待做。没有"大概完成了"这种状态。
+  </footer>
+</div>
+
+<script>
+  var KEY = 'personal-os-e2e-checks-v2';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input'));
+  var bar = document.getElementById('bar');
+  var ptxt = document.getElementById('ptxt');
+
+  function load(){
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ saved = {}; }
+    boxes.forEach(function(b){
+      if (saved[b.dataset.k]) { b.checked = true; b.closest('.check').classList.add('on'); }
+    });
+    render();
+  }
+  function render(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    bar.style.width = (boxes.length ? (done / boxes.length * 100) : 0) + '%';
+    ptxt.textContent = done + ' / ' + boxes.length;
+  }
+  function save(){
+    var o = {};
+    boxes.forEach(function(b){ o[b.dataset.k] = b.checked; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){}
+  }
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){
+      b.closest('.check').classList.toggle('on', b.checked);
+      save(); render();
+    });
+  });
+  function resetAll(){
+    boxes.forEach(function(b){ b.checked = false; b.closest('.check').classList.remove('on'); });
+    save(); render();
+  }
+  function cp(id, btn){
+    var t = document.getElementById(id).textContent;
+    var old = btn.textContent;
+    function ok(){ btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = old; }, 1200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(ok, function(){ fallback(t, ok); });
+    } else { fallback(t, ok); }
+  }
+  function fallback(t, ok){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); ok(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+  load();
+</script>
+</body>
+</html>

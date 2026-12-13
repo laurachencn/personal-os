@@ -1,7 +1,21 @@
+/* ============================================================
+   多机型适配要点（目标：iPhone 11 及以后所有机型，375pt ~ 440pt）
+   1. 尺寸一律用 rpx：750rpx = 屏宽，等比缩放，无需逐机型写死
+   2. 六维改 3 列严格对齐：宽 = (100% - 2×18rpx) / 3，右边缘与标题齐平
+   3. 不用 flex gap：iOS 14.4 及以下的 WKWebView 不支持 flex 的 gap，改用 margin
+   4. 底部预留 safe-area-inset-bottom：全面屏 home indicator 不压住最后一条记录
+   5. flex 子项一律 min-width: 0：长文案 / 长 placeholder 不会把相邻元素挤出屏幕
+   ============================================================ */
+
 .page {
     box-sizing: border-box;
     min-height: 100vh;
-    padding: 40rpx 32rpx 72rpx;
+    padding: 32rpx 32rpx 72rpx;
+    /* env() 不生效的旧内核会整条忽略，自动回落到上面的 72rpx，不会变成 0 */
+    padding-bottom: calc(72rpx + env(safe-area-inset-bottom));
+    /* 大屏（iPad / 折叠屏展开）限制内容宽度，避免 rpx 等比放大后元素过大 */
+    max-width: 560px;
+    margin: 0 auto;
 }
 
 .hero {
@@ -24,6 +38,7 @@
     line-height: 1.3;
 }
 
+/* ---------- 统计卡：三栏等分，数字不换行 ---------- */
 .stats-card {
     display: flex;
     align-items: center;
@@ -36,6 +51,8 @@
 .stat-item {
     display: flex;
     flex: 1;
+    /* 关键：min-width:0 允许子项真正收缩，连续天数到 3 位数也不会挤爆三栏 */
+    min-width: 0;
     flex-direction: column;
     align-items: center;
 }
@@ -51,12 +68,14 @@
     font-size: 44rpx;
     font-weight: 700;
     line-height: 1.1;
+    white-space: nowrap;
 }
 
 .stat-label {
     margin-top: 10rpx;
     color: rgba(255, 255, 255, 0.82);
     font-size: 22rpx;
+    white-space: nowrap;
 }
 
 .section-head {
@@ -81,6 +100,7 @@
     font-size: 22rpx;
 }
 
+/* ---------- 六维网格：3 列 × 2 行，严格对齐 ---------- */
 .dim-grid {
     display: flex;
     flex-wrap: wrap;
@@ -89,7 +109,10 @@
 .dim-item {
     box-sizing: border-box;
     display: flex;
-    width: calc(33.333% - 12rpx);
+    /* 3 列：(100% - 两条 18rpx 间距) / 3。旧写法 33.333% - 12rpx 加 18rpx margin
+       会超出容器 6rpx，导致每行只排下 2 个、右侧留白比左侧宽 —— 这就是截图里
+       「卡片整体偏左、右边空一截」的原因 */
+    width: calc((100% - 36rpx) / 3);
     min-height: 168rpx;
     margin: 0 18rpx 18rpx 0;
     padding: 24rpx 20rpx;
@@ -128,17 +151,29 @@
 }
 
 .dim-label {
+    display: block;
+    width: 100%;
     margin-top: 16rpx;
+    overflow: hidden;
+    color: #1f2329;
     font-size: 30rpx;
     font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 .dim-hint {
+    display: block;
+    width: 100%;
     margin-top: 6rpx;
+    overflow: hidden;
     color: #9aa0a8;
     font-size: 22rpx;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
+/* ---------- 金句输入行 ---------- */
 .note-input-row {
     display: flex;
     align-items: center;
@@ -147,6 +182,8 @@
 .note-input {
     box-sizing: border-box;
     flex: 1;
+    /* 关键：不加 min-width:0 时，input 的默认最小宽度会把「记下」按钮顶出屏幕 */
+    min-width: 0;
     height: 84rpx;
     padding: 0 24rpx;
     border: 2rpx solid #e5e8eb;
@@ -156,13 +193,26 @@
 }
 
 .note-add {
+    flex: none;
+    width: 132rpx;
     margin-left: 16rpx;
+    padding: 0;
+    border: none;
+    border-radius: 16rpx;
     background: #1769e0;
     color: #ffffff;
     font-size: 26rpx;
+    font-weight: 500;
     line-height: 84rpx;
+    text-align: center;
 }
 
+/* button 组件默认用 ::after 画边框，必须清掉，否则圆角外会出现灰边 */
+.note-add::after {
+    border: none;
+}
+
+/* ---------- 金句列表 ---------- */
 .note-list {
     margin-top: 20rpx;
 }
@@ -179,15 +229,25 @@
 
 .note-text {
     flex: 1;
+    min-width: 0;
     color: #3a3f47;
     font-size: 28rpx;
     line-height: 1.6;
+    /* 长英文单词 / URL 强制断行，避免撑破卡片 */
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .note-remove {
-    margin-left: 20rpx;
+    flex: none;
+    /* 左侧 20rpx 间距 + 四周 8rpx 热区：手指更容易点中，也离屏幕右缘更远，
+       不会被系统悬浮球或右滑返回手势误触 */
+    padding: 8rpx;
+    margin-left: 12rpx;
     color: #c0392b;
     font-size: 24rpx;
+    line-height: 1.6;
+    white-space: nowrap;
 }
 
 .note-empty {
@@ -195,4 +255,33 @@
     color: #b0b5bc;
     font-size: 26rpx;
     text-align: center;
+}
+
+/* ---------- 极小屏兜底（320pt 级，不在目标区间但要不出丑） ---------- */
+@media (max-width: 340px) {
+    .dim-item {
+        width: calc((100% - 18rpx) / 2);
+    }
+
+    .dim-item:nth-child(3n) {
+        margin-right: 18rpx;
+    }
+
+    .dim-item:nth-child(2n) {
+        margin-right: 0;
+    }
+}
+
+/* ---------- 大屏封顶（iPhone 16 Plus / Pro Max 及以上） ----------
+   rpx 会随屏宽等比放大：40rpx 在 375pt 屏是 20pt，在 430pt 屏变成 22.9pt。
+   原生 iOS 的做法是大屏字号不放大，所以这里给两个最大的字号设 px 上限，
+   避免大屏上「字变大、间距变松」的观感。 */
+@media (min-width: 420px) {
+    .greeting {
+        font-size: 22px;
+    }
+
+    .stat-value {
+        font-size: 24px;
+    }
 }
