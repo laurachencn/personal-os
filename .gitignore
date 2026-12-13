@@ -9,8 +9,10 @@ node_modules/
 # 微信开发者工具本地状态
 project.private.config.json
 
-# 本机编辑器插件生成物（与项目无关，不进开源仓库）
-.github/
+# 本机编辑器插件生成物（VS Code Mermaid AI Skills，与项目无关，不进开源仓库）
+# 注意：只忽略这两个文件，不要整目录忽略，否则 .github/workflows 无法入库
+.github/instructions/
+.github/copilot-instructions.md
 
 # 日志与临时文件
 *.log

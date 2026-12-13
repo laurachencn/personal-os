@@ -2,6 +2,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Platform: WeChat MiniProgram](https://img.shields.io/badge/Platform-微信小程序-07C160.svg)](https://developers.weixin.qq.com/miniprogram/dev/)
+[![CI](https://github.com/laurachencn/personal-os/actions/workflows/ci.yml/badge.svg)](https://github.com/laurachencn/personal-os/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-1.0.0-informational.svg)](./CHANGELOG.md)
 
 一个本地存储的**六维每日记录 + 金句想法速记**微信小程序。零后端、零 LLM、服务器成本 ¥0，数据只存在你自己的手机里。
 
@@ -37,6 +39,7 @@ npm install
 ![个人OS 交互演示](./docs/assets/demo-hero.png)
 
 - **在线试用**：<https://laurachencn.github.io/personal-os/demo/index.html>（GitHub Pages 托管，打开即可点）
+- **项目主页**：<https://laurachencn.github.io/personal-os/>（一页介绍 + 入口）
 - **本地查看**：点 **[demo/index.html](./demo/index.html)**，单文件、零依赖
 
 这是一个 **1:1 复刻小程序界面**的交互演示，可直接点六维打卡、记金句、看统计实时重算。
@@ -77,13 +80,17 @@ personal-os/
 │   └── note-store.js              # 金句想法按日期存取
 ├── project.config.json / sitemap.json
 ├── package.json
+├── index.html                     # GitHub Pages 项目主页（一页介绍 + 入口）
 ├── demo/index.html                # 单文件交互演示页（零依赖，可 GitHub Pages）
 ├── tests/                         # 固化的测试与自检脚本
 │   ├── store.test.js              # 15 条数据层逻辑测试
 │   ├── demo-dom-test.js           # 9 条演示页 DOM 交互测试
 │   └── run-all.sh                 # 静态校验 + 逻辑测试一键脚本
+├── .github/workflows/ci.yml       # CI：Node 18/20/22 三版本跑全量自检
 ├── docs/                          # SDLC 文档（规格 / 设计 / 测试 / 追溯）
 │   └── assets/demo-hero.png       # README 首屏演示截图
+├── CONTRIBUTING.md                # 贡献流程（spec-first，不接受 code-first）
+├── CHANGELOG.md                   # 版本变更记录
 └── LICENSE
 ```
 
@@ -100,6 +107,12 @@ personal-os/
 | [04-测试文档.md](./docs/04-测试文档.md) | 测试策略、15 条用例矩阵、运行方式、未覆盖缺口 |
 | [05-追溯矩阵.md](./docs/05-追溯矩阵.md) | 需求→设计→代码→测试双向追溯 |
 | [06-真机E2E清单.md](./docs/06-真机E2E清单.md) | 上传前的真机验收清单与逐项 mark 进度 |
+
+## 贡献
+
+流程不接受"先改代码后补文档"：先在 `docs/01-需求规格.md` 加 `FR` 条目 → 设计 → **先写测试（此时应失败）** → 实现 → 更新 `docs/05-追溯矩阵.md` → `npm run check` 全绿。
+
+细节、代码约定与提交信息格式见 [CONTRIBUTING.md](./CONTRIBUTING.md)；版本变更见 [CHANGELOG.md](./CHANGELOG.md)。
 
 ## 上云替换点
 

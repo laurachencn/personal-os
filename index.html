@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人OS · 微信小程序</title>
+<style>
+  :root {
+    --fg: #1b1d21;
+    --sub: #5b6270;
+    --line: #e3e6eb;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --accent: #2f6fed;
+    --accent-soft: #eaf1ff;
+    --green: #12a150;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+  }
+  .card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--green);
+    background: #eafaf1;
+    border: 1px solid #cdeadb;
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 14px;
+  }
+  h1 { font-size: 24px; margin: 0 0 10px; font-weight: 600; letter-spacing: 0.2px; }
+  .lead { font-size: 14px; color: var(--sub); margin: 0 0 22px; }
+  .dims { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+  .dims li {
+    font-size: 12px;
+    color: var(--sub);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 10px;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn.ghost { background: var(--accent-soft); color: var(--accent); }
+  .note {
+    font-size: 12px;
+    color: var(--sub);
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin: 0;
+  }
+  .note a { color: var(--accent); text-decoration: none; }
+  .note a:hover { text-decoration: underline; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .card { border: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <span class="tag">MIT · 本地存储 · 零后端</span>
+    <h1>个人OS</h1>
+    <p class="lead">一屏管住六个维度的每日打卡，随手记下金句与念头。数据只存在你自己的手机里。</p>
+    <ul class="dims">
+      <li>时间</li>
+      <li>精力</li>
+      <li>工作</li>
+      <li>家庭</li>
+      <li>运动</li>
+      <li>阅读</li>
+    </ul>
+    <div class="actions">
+      <a class="btn" href="./demo/index.html">打开在线演示</a>
+      <a class="btn ghost" href="https://github.com/laurachencn/personal-os">查看源码与文档</a>
+    </div>
+    <p class="note">
+      在线演示为浏览器内运行的原型，用于快速体验交互；真机版本为微信小程序，需用微信开发者工具打开仓库根目录预览。详见
+      <a href="https://github.com/laurachencn/personal-os#readme">README</a>。
+    </p>
+  </main>
+</body>
+</html>
