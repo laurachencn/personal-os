@@ -2,6 +2,12 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 的结构，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 新增
+
+- `docs/11-界面设计更新.md` + `docs/design/`：Ardot 首页设计稿 v1.2（3 态屏 + 设计 token 规范板 + WXSS rpx 映射），纯视觉更新，未改代码
+
 ## [1.1.0] - 2026-12-13
 
 多机型适配修复 + 真机主链路验收通过 + 分发路径文档。

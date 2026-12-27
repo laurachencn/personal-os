@@ -88,7 +88,8 @@ personal-os/
 │   └── run-all.sh                 # 静态校验 + 逻辑测试一键脚本
 ├── .github/workflows/ci.yml       # CI：Node 18/20/22 三版本跑全量自检
 ├── docs/                          # SDLC 文档（规格 / 设计 / 测试 / 追溯）
-│   └── assets/demo-hero.png       # README 首屏演示截图
+│   ├── assets/demo-hero.png       # README 首屏演示截图
+│   └── design/                    # Ardot 导出的首页设计稿 v1.2（三态屏 + 规范板）
 ├── CONTRIBUTING.md                # 贡献流程（spec-first，不接受 code-first）
 ├── CHANGELOG.md                   # 版本变更记录
 └── LICENSE
@@ -108,6 +109,7 @@ personal-os/
 | [05-追溯矩阵.md](./docs/05-追溯矩阵.md) | 需求→设计→代码→测试双向追溯 |
 | [06-真机E2E清单.md](./docs/06-真机E2E清单.md) | 真机验收清单：带下载链接与逐步操作的可执行版，逐项状态标记 |
 | [07-分发与体验版.md](./docs/07-分发与体验版.md) | 让别人也能用：网页链接 / 体验版 / 正式发布三条路径与逐步操作 |
+| [11-界面设计更新.md](./docs/11-界面设计更新.md) | **首页设计稿 v1.2（Ardot）**：3 态屏 + 设计 token + WXSS rpx 映射与实施清单 |
 
 ## 贡献
 
